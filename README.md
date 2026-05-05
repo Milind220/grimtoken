@@ -1,10 +1,12 @@
-# grimtoken 💀
+# grimtoken ☠️
 
 > *"For a few tokens more, I'd be a rich man. But I'm not. And now I'm dead."*
 
 **grimtoken** is a token budget enforcer for AI agents. Inspired by the movie *In Time* (where you die if your time runs out), this tool gives your agent a limited token lifespan and scares it into efficiency.
 
 Your agent reports its token usage after every turn. As tokens drain, the messages get increasingly dire. Hit zero? Game over. The agent dies.
+
+Written in Rust for a tiny, fast, zero-dependency binary.
 
 ## The Pitch
 
@@ -20,19 +22,23 @@ Suddenly, your agent becomes concise. Focused. Desperate to survive.
 
 ## Installation
 
-One line:
+### From Source (Rust required)
 
 ```bash
-npm install -g grimtoken
-```
-
-Or clone and link:
-
-```bash
-git clone https://github.com/KiForge/grimtoken.git
+git clone https://github.com/Milind220/grimtoken.git
 cd grimtoken
-npm link
+cargo build --release
+
+# The binary is now at ./target/release/grimtoken
+# Copy it to your PATH:
+cp ./target/release/grimtoken ~/.local/bin/
+# or
+cargo install --path .
 ```
+
+### Pre-built Binary (Coming Soon)
+
+Download from releases page.
 
 ## Quick Start
 
@@ -110,13 +116,13 @@ $ grimtoken report 380 1200
 # Agent panics and becomes concise...
 $ grimtoken report 200 150
 [grimtoken] Spent 350 tokens (200 in + 150 out)
-💀 DYING... Only 1270 tokens (25%). Finish NOW or perish.
+☠️ DYING... Only 1270 tokens (25%). Finish NOW or perish.
 
 # Too late...
 $ grimtoken report 500 800
 [grimtoken] Spent 1300 tokens (500 in + 800 out)
-💀 YOU ARE DEAD. Token life expired. Stop immediately.
-💀 SESSION ENDED BY TOKEN DEATH.
+☠️ YOU ARE DEAD. Token life expired. Stop immediately.
+☠️ SESSION ENDED BY TOKEN DEATH.
 ```
 
 ## Commands
@@ -143,6 +149,14 @@ It's stupid. It's fun. It actually works.
 - `0`: Success
 - `1`: Error (bad args, no budget set)
 - `42`: Death (tokens depleted)
+
+## Building
+
+```bash
+cargo build --release
+```
+
+The optimized binary will be at `target/release/grimtoken` (typically ~1MB).
 
 ## License
 

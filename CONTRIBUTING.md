@@ -14,7 +14,7 @@ First off, thanks for wanting to make death more efficient.
 
 - Keep it simple. This is a vibe-coded tool.
 - More dramatic death messages are always welcome.
-- No external dependencies. Zero-dependency is the goal.
+- Keep dependencies minimal. It's a Rust binary.
 - Exit code 42 must remain as the death code.
 
 ## Ideas for Contributions
