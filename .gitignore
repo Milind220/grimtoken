@@ -4,3 +4,7 @@ node_modules/
 .env
 .vscode/
 .idea/
+
+# Added by cargo
+
+/target

@@ -1,6 +1,25 @@
 [package]
 name = "grimtoken"
-version = "0.1.0"
-edition = "2024"
+version = "1.0.0"
+edition = "2021"
+authors = ["Milind Sharma <milind@example.com>"]
+description = "Token Reaper for AI Agents - scare your agent into efficiency"
+license = "MIT"
+repository = "https://github.com/Milind220/grimtoken"
+keywords = ["ai", "agent", "tokens", "cli", "efficiency"]
+categories = ["command-line-utilities"]
+rust-version = "1.70"
 
 [dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+chrono = "0.4"
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true
+
+[[bin]]
+name = "grimtoken"
+path = "src/main.rs"
